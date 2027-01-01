@@ -1,11 +1,13 @@
 "use client";
 
+import { useParams } from "next/navigation";
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { FRONTEND_URL } from "@/untill/frontEnd_Url";
 
-export default function ArticlePage({ params }) {
-  const { articlesId: id } = params;
+export default function ArticlePage() {
+  const params = useParams();
+  const id = params.articlesId;
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
