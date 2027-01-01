@@ -15,7 +15,7 @@ import reduxToolkit from "../../../public/images/Skills/reduxToolkit.jpg";
 import postman from "../../../public/images/Skills/postman.jpg";
 
 import nextJs from "../../../public/images/Skills/nextJS.png";
-import github from "../../../public/images/Skills/github.jpg";
+import github from "../../../public/images/Skills/github.jpeg";
 import npm from "../../../public/images/Skills/npm.webp";
 import Experience from "@/Components/Experience";
 
