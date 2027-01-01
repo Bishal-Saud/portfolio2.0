@@ -1,11 +1,45 @@
-import React from "react";
-import {
-  Accordion,
-  AccordionHeader,
-  AccordionBody,
-} from "@material-tailwind/react";
+"use client";
 
-function Icon({ id, open }) {
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+
+const FAQ_ITEMS = [
+  {
+    id: 1,
+    question:
+      "How does my blend of full-stack development and QA thinking benefit your team?",
+    answer:
+      "I don't just ship features—I think through edge cases, responsive breakpoints, error states, and real user flows while building. That cuts down on back-and-forth bugs and helps teams ship cleaner releases faster.",
+  },
+  {
+    id: 2,
+    question:
+      "What sets me apart from other Next.js and MERN developers?",
+    answer:
+      "Alongside hands-on work with Next.js, React, Node.js, and MongoDB, I care deeply about maintainability, clean UI motion, and catching regressions early—whether it's a state-sync bug, form validation gap, or mobile layout issue.",
+  },
+  {
+    id: 3,
+    question:
+      "What kinds of projects or challenges am I ready to tackle?",
+    answer:
+      "End-to-end web apps (like booking platforms, dashboards, and portfolios), UI/UX modernization into responsive dark/light designs, performance optimizations, and QA audits before production launches.",
+  },
+  {
+    id: 4,
+    question: "How do I approach learning new tools or unfamiliar codebases?",
+    answer:
+      "Reading official docs, isolating issues methodically, and testing assumptions directly in code. I adapt quickly to existing team conventions and focus on solving the root cause rather than patching symptoms.",
+  },
+  {
+    id: 5,
+    question: "Am I available for freelance, contract, or full-time roles?",
+    answer:
+      "Yes—I'm open to full-stack and QA-focused roles as well as focused Next.js/MERN builds. Feel free to reach out through the Contact page with a quick summary of your timeline and goals.",
+  },
+];
+
+function ChevronIcon({ isOpen }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -13,9 +47,9 @@ function Icon({ id, open }) {
       viewBox="0 0 24 24"
       strokeWidth={2}
       stroke="currentColor"
-      className={`${
-        id === open ? "rotate-180" : ""
-      } h-5 w-5 transition-transform`}
+      className={`h-4 w-4 shrink-0 transition-transform duration-300 ${
+        isOpen ? "rotate-180 text-cyan-600 dark:text-cyan-400" : "text-zinc-500"
+      }`}
     >
       <path
         strokeLinecap="round"
@@ -27,71 +61,75 @@ function Icon({ id, open }) {
 }
 
 export default function Faq() {
-  const [open, setOpen] = React.useState(0);
+  const [openId, setOpenId] = useState(1);
 
-  const handleOpen = (value) => setOpen(open === value ? 0 : value);
+  const toggleItem = (id) => {
+    setOpenId((prev) => (prev === id ? null : id));
+  };
 
   return (
-    <>
-      <Accordion open={open === 1} icon={<Icon id={1} open={open} />}>
-        <AccordionHeader onClick={() => handleOpen(1)}>
-          How can my unique blend of skills and experiences benefit your team?
-        </AccordionHeader>
-        <AccordionBody>
-          My diverse skills, coupled with a passion for learning and innovation,
-          enable me to bring fresh perspectives and valuable insights to your
-          projects. I'm eager to contribute to your team's success by leveraging
-          my unique blend of experiences and skills.
-        </AccordionBody>
-      </Accordion>
-      <Accordion open={open === 2} icon={<Icon id={2} open={open} />}>
-        <AccordionHeader onClick={() => handleOpen(2)}>
-          What sets me apart from other candidates and makes me an ideal fit for
-          this role?
-        </AccordionHeader>
-        <AccordionBody>
-          What distinguishes me is not just my technical expertise but also my
-          commitment to continuous improvement and adaptability. I possess
-          strong problem-solving skills and a collaborative mindset, making me
-          an ideal candidate to tackle your team's challenges effectively.
-        </AccordionBody>
-      </Accordion>
-      <Accordion open={open === 3} icon={<Icon id={3} open={open} />}>
-        <AccordionHeader onClick={() => handleOpen(3)}>
-          In what ways can I contribute to the success and growth of your
-          organization?
-        </AccordionHeader>
-        <AccordionBody>
-          I'm dedicated to contributing to your organization's success by
-          leveraging my skills to enhance projects, tackle new challenges, and
-          collaborate effectively with team members. My goal is to drive
-          innovation and make a positive impact on your organization's growth
-          trajectory.
-        </AccordionBody>
-      </Accordion>
-      <Accordion open={open === 4} icon={<Icon id={4} open={open} />}>
-        <AccordionHeader onClick={() => handleOpen(4)}>
-          How do my passion for learning and adaptability align with the needs
-          of your team?
-        </AccordionHeader>
-        <AccordionBody>
-          My passion for learning and adaptability make me well-suited to thrive
-          in dynamic environments. I actively seek out opportunities for growth
-          and stay updated with industry trends, ensuring that I can bring fresh
-          insights and value to your team's projects.
-        </AccordionBody>
-      </Accordion>
-      <Accordion open={open === 5} icon={<Icon id={5} open={open} />}>
-        <AccordionHeader onClick={() => handleOpen(5)}>
-          What specific projects or challenges are you ready to tackle?
-        </AccordionHeader>
-        <AccordionBody>
-          I'm eager to take on optimization tasks, implement new features, and
-          resolve technical issues aligned with my skills and interests. With
-          dedication and expertise, I'm prepared to contribute my best efforts
-          towards achieving your organization's objectives.
-        </AccordionBody>
-      </Accordion>
-    </>
+    <div className="divide-y divide-zinc-200/80 dark:divide-zinc-800/80">
+      {FAQ_ITEMS.map((item, index) => {
+        const isOpen = openId === item.id;
+
+        return (
+          <div key={item.id} className="py-1 first:pt-0 last:pb-0">
+            <button
+              type="button"
+              onClick={() => toggleItem(item.id)}
+              aria-expanded={isOpen}
+              className="group flex w-full items-center justify-between gap-4 py-4 text-left transition"
+            >
+              <div className="flex items-start gap-3">
+                <span
+                  className={`mt-0.5 font-mono text-[11px] font-medium transition-colors ${
+                    isOpen
+                      ? "text-cyan-600 dark:text-cyan-400"
+                      : "text-zinc-400 group-hover:text-zinc-600 dark:text-zinc-500 dark:group-hover:text-zinc-300"
+                  }`}
+                >
+                  0{index + 1}
+                </span>
+                <span
+                  className={`text-sm font-medium leading-snug transition-colors sm:text-base ${
+                    isOpen
+                      ? "text-zinc-950 dark:text-white"
+                      : "text-zinc-700 group-hover:text-zinc-950 dark:text-zinc-300 dark:group-hover:text-white"
+                  }`}
+                >
+                  {item.question}
+                </span>
+              </div>
+
+              <span
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+                  isOpen
+                    ? "border-cyan-500/40 bg-cyan-500/10"
+                    : "border-zinc-200 bg-zinc-50 group-hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/60 dark:group-hover:border-zinc-700"
+                }`}
+              >
+                <ChevronIcon isOpen={isOpen} />
+              </span>
+            </button>
+
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.25, ease: "easeInOut" }}
+                  className="overflow-hidden"
+                >
+                  <p className="pb-5 pl-7 pr-8 text-xs leading-relaxed text-zinc-600 sm:text-sm dark:text-zinc-400">
+                    {item.answer}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        );
+      })}
+    </div>
   );
 }
